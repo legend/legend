@@ -4,9 +4,11 @@ I’m Luc, a CS student at UNC Chapel Hill. I work on local LLM inference, mostl
 
 ### What broke after 7,808 tokens?
 
-Short prompts worked fine in my [GLM-5.3 Flash runtime fork](https://github.com/legend/glm-5.3-flash-exl3-4bpw). Longer ones could crash the GPU or produce nonsense. I traced the problem to 12 attention layers with overlapping KV cache regions. Once the first page filled up, one layer could read another’s data.
+I [forked brandonmusic’s GLM-5.3 Flash EXL3 4bpw runtime](https://github.com/legend/glm-5.3-flash-exl3-4bpw) to investigate persistent, previously undiagnosed crashes during long-context inference.
 
-I [changed the cache layout](https://github.com/legend/glm-5.3-flash-exl3-4bpw/blob/main/README-PATCHES.md) to give each layer its own region and fixed related memory bugs. A stress test that used to crash within 90 seconds passed five times in a row.
+I eventually traced the issue to overlapping KV cache allocations across 12 sparse attention layers. Beyond 7,808 tokens, layers began reading each other’s cached data, causing silent corruption or GPU faults.
+
+I [reworked the cache layout](https://github.com/legend/glm-5.3-flash-exl3-4bpw/blob/main/README-PATCHES.md) to isolate each layer’s memory and resolved several related issues. A workload that consistently crashed within 90 seconds subsequently passed five consecutive stress tests.
 
 ### More projects
 
