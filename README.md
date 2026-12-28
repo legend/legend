@@ -1,6 +1,6 @@
 <img src="./dusk.svg" width="100%" alt="luc — a fox watching the sun set over a mountain lake" />
 
-Hi! I’m Luc, a CS student at UNC Chapel Hill. I work on local LLM inference, mostly on two RTX PRO 6000s. My model releases and evaluations are on [Hugging Face](https://huggingface.co/lovesenko).
+Hi! I’m Luc, a CS student at UNC Chapel Hill. I spend most of my time optimizing LLM inference on my two RTX PRO 6000s. My model releases and evaluations are on [Hugging Face](https://huggingface.co/lovesenko).
 
 ### What broke after 7,808 tokens?
 
